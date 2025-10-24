@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from "react";
 
 interface SlotMachineProps {
   genres: string[];
@@ -6,9 +6,13 @@ interface SlotMachineProps {
   onSpinComplete: (genre: string) => void;
 }
 
-export const SlotMachine = ({ genres, isSpinning, onSpinComplete }: SlotMachineProps) => {
-  const [currentGenre, setCurrentGenre] = useState('');
-  const [displayGenre, setDisplayGenre] = useState('🎰 Click to spin!');
+export const SlotMachine = ({
+  genres,
+  isSpinning,
+  onSpinComplete,
+}: SlotMachineProps) => {
+  const [, setCurrentGenre] = useState("");
+  const [displayGenre, setDisplayGenre] = useState("🎰 Click to spin!");
   const intervalRef = useRef<number | null>(null);
   const spinStartTime = useRef<number>(0);
 
@@ -56,11 +60,19 @@ export const SlotMachine = ({ genres, isSpinning, onSpinComplete }: SlotMachineP
           {/* Display Window */}
           <div className="relative bg-black rounded-2xl p-8 mb-6 overflow-hidden border-4 border-yellow-400 shadow-inner">
             {/* Glow effect */}
-            <div className={`absolute inset-0 bg-gradient-to-r from-purple-500/20 via-pink-500/20 to-orange-500/20 ${isSpinning ? 'animate-pulse' : ''}`}></div>
+            <div
+              className={`absolute inset-0 bg-gradient-to-r from-purple-500/20 via-pink-500/20 to-orange-500/20 ${
+                isSpinning ? "animate-pulse" : ""
+              }`}
+            ></div>
 
             {/* Genre Text */}
             <div className="relative z-10 text-center">
-              <p className={`text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-pink-300 to-purple-300 min-h-[3rem] flex items-center justify-center transition-all duration-200 ${isSpinning ? 'blur-sm scale-110' : 'blur-0 scale-100'}`}>
+              <p
+                className={`text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-pink-300 to-purple-300 min-h-[3rem] flex items-center justify-center transition-all duration-200 ${
+                  isSpinning ? "blur-sm scale-110" : "blur-0 scale-100"
+                }`}
+              >
                 {displayGenre}
               </p>
             </div>
@@ -78,7 +90,9 @@ export const SlotMachine = ({ genres, isSpinning, onSpinComplete }: SlotMachineP
             {[...Array(5)].map((_, i) => (
               <div
                 key={i}
-                className={`w-3 h-3 rounded-full ${isSpinning ? 'bg-yellow-400 animate-pulse' : 'bg-slate-600'}`}
+                className={`w-3 h-3 rounded-full ${
+                  isSpinning ? "bg-yellow-400 animate-pulse" : "bg-slate-600"
+                }`}
                 style={{ animationDelay: `${i * 100}ms` }}
               ></div>
             ))}
